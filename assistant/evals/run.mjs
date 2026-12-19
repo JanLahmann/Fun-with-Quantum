@@ -40,7 +40,7 @@ const only = arg('only');
 const cases = readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((c) => !only || c.id === only)
   .map((c) => (c.stateFile ? { ...c, state: JSON.parse(readFileSync(new URL(c.stateFile, file instanceof URL ? file : pathToFileURL(resolve(file))), 'utf8')) } : c));
 
-const LANG = { de: /\b(der|die|das|und|ist|nicht|du)\b/i, en: /\b(the|and|is|you)\b/i, ja: /[぀-ヿ一-鿿]/ };
+const LANG = { de: /\b(der|die|das|und|ist|nicht|du)\b/i, en: /\b(the|and|is|you)\b/i, es: /\b(el|los|las|que|es|para|con|una)\b/i, fr: /\b(le|les|est|pour|avec|une|vous)\b/i, ja: /[぀-ヿ一-鿿]/ };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function ask(c) {

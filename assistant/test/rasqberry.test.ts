@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { KNOWLEDGE, SOURCE_COMMIT } from '../src/contexts/rasqberry/knowledge.generated';
 import { rasqberryBuild } from '../src/contexts/rasqberry/build';
+import { rasqberryDevice } from '../src/contexts/rasqberry/device';
 import { systemPrompt, userMessage } from '../src/prompt';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -63,9 +64,14 @@ describe('rasqberry build knowledge', () => {
 });
 
 describe('rasqberry build context', () => {
-  it('answers in English only, without levels, with the page as state', () => {
+  it("answers in the visitor's language, keeps on-screen names in English, without levels, with the page as state", () => {
+    for (const ctx of [rasqberryBuild, rasqberryDevice]) {
+      const [h] = systemPrompt(ctx);
+      expect(h.text).toContain("Answer in the language the user's question is written in");
+      expect(h.text).toContain('exactly as on screen');
+      expect(h.text).not.toContain('Answer in English');
+    }
     const [head] = systemPrompt(rasqberryBuild);
-    expect(head.text).toContain('Answer in English');
     expect(head.text).not.toContain('<level>');
     const msg = userMessage('en', null, { page: '/' }, 'Which Pi?', rasqberryBuild.stateTag);
     expect(msg).toContain('<page_state>{"page":"/"}</page_state>');
@@ -150,9 +156,8 @@ describe('rasqberry device context (the Pi)', async () => {
     expect(rasqberryDevice.state({ page: '/', device: { ledcheck: 'maybe' } })).toEqual({ page: '/' });
   });
 
-  it('answers in English only, without levels', () => {
+  it('has no levels', () => {
     const [head] = systemPrompt(rasqberryDevice);
-    expect(head.text).toContain('Answer in English');
     expect(head.text).not.toContain('<level>');
   });
 });

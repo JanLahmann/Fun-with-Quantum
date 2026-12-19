@@ -12,13 +12,11 @@ export interface Context {
   scope: string;
   /** Offers the Kids / Normal / With math switch (the games). */
   levels?: boolean;
-  /** Answers in English whatever the question's language (sites that are English only). */
-  englishOnly?: boolean;
   /** Who the assistant is, when asked (default: Ket, the Fun with Quantum family's helper). */
   identity?: string;
   /** Only for attested native apps (App Attest), never for a web page. */
   appOnly?: boolean;
-  /** Its own language rule instead of the default (the tester helper). */
+  /** Its own language rule instead of the default (the tester helper, RasQberry). */
   language?: string;
   /** Tag the page state is wrapped in (default game_state). */
   stateTag?: string;
