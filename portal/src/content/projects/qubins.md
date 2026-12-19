@@ -5,7 +5,7 @@ tagline: Signed, daily-rebuilt environments with Qiskit preinstalled — the zer
 icon: "📦"
 order: 2
 url: https://qubins.org
-repoUrl: https://github.com/QuBins/qiskit-images
+repoUrl: https://github.com/QuBins-org/qiskit-images
 ecosystemUrl: https://www.ibm.com/quantum/ecosystem
 image: ../../assets/qubins-site.png
 imageAlt: qubins.org — prebuilt Qiskit environments with a one-click browser launch

@@ -16,10 +16,10 @@ describe('assistant answer rendering', () => {
   });
   it('links the family\'s own sites, and nothing that only looks like them', () => {
     for (const u of ['https://qutie.org/', 'https://quantego.org', 'https://rasqberry.one/x', 'https://certiq.dev/', 'https://entangible.org', 'https://qoffee-maker.org',
-      'https://qubins.org/launch/', 'https://qamposer.org/quantum-runner/', 'https://github.com/QuBins/qiskit-images', 'https://github.com/QAMP-62/qamposer-react']) {
+      'https://qubins.org/launch/', 'https://qamposer.org/quantum-runner/', 'https://github.com/QuBins-org/qiskit-images', 'https://github.com/QAMP-62/qamposer-react']) {
       expect(renderAnswer(u), u).toContain(`<a href="${u}"`);
     }
-    for (const u of ['https://qutie.org.evil.example/', 'https://evilqutie.org/', 'https://qubins.org@evil.example/', 'https://github.com/QuBinsX/a', 'http://qutie.org/']) {
+    for (const u of ['https://qutie.org.evil.example/', 'https://evilqutie.org/', 'https://qubins.org@evil.example/', 'https://github.com/QuBinsX/a', 'https://github.com/QuBins/a', 'https://github.com/QuBins-orgX/a', 'http://qutie.org/']) {
       expect(renderAnswer(u), u).not.toContain('<a ');
     }
   });
