@@ -6,7 +6,7 @@
 /** Exported for the iOS app's native chat, which links the same sites (ios/scripts/build-web.mjs → catalog.json). */
 export const TRUSTED = new RegExp(
   '^https://((?:[a-z]{2}\\.)?doqumentation\\.org|quantum\\.cloud\\.ibm\\.com|fun-with-quantum\\.org|rasqberry\\.org|cleanjibe\\.org' +
-  '|testflight\\.apple\\.com/join/nygqGGcn|github\\.com/(?:JanLahmann|QuBins|QAMP-62)' +
+  '|testflight\\.apple\\.com/join/nygqGGcn|github\\.com/(?:JanLahmann|QuBins-org|QAMP-62)' +
   // the family's other sites (family/family.json), which the portal's guide links
   '|rasqberry\\.one|quantego\\.org|qutie\\.org|qoffee-maker\\.org|entangible\\.org|certiq\\.dev|qubins\\.org|qamposer\\.org)(/|$)',
 );

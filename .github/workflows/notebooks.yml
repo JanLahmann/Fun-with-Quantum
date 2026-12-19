@@ -1,7 +1,7 @@
 name: Notebooks
 
 # Every notebook at the repository root must run from top to bottom without an error — on the
-# Qiskit 2.5 stack of the QuBins image every FwQ link launches (versions/2.5-xl in QuBins/qiskit-images),
+# Qiskit 2.5 stack of the QuBins image every FwQ link launches (versions/2.5-xl in QuBins-org/qiskit-images),
 # and on the newest Qiskit. Generated notebooks must match their builders in tools/, and the games
 # list in README.md and Readme.ipynb must match portal/src/content/games (tools/build_games_list.py).
 # Weekly as well, so a new Qiskit release that breaks a notebook shows up before players see it.
