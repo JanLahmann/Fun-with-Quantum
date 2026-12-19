@@ -35,7 +35,7 @@ family/family.json ──► build-time renderers ──► every member site + 
 
 Both jobs need one secret in this repo: `FWQ_FAMILY_TOKEN`, a personal access token with
 *Contents: read & write* and *Pull requests: read & write* on the member repos. A fine-grained PAT
-owned by JanLahmann covers his repos; the org-owned ones (QuBins/qiskit-images, QAMP-62/…) need
+owned by JanLahmann covers his repos; the org-owned ones (QuBins-org/qiskit-images, QAMP-62/…) need
 the token approved for those orgs or a classic token with `repo` scope. Without the secret both
 jobs log a notice and do nothing, so the workflow is safe to merge first.
 

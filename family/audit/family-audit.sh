@@ -11,7 +11,7 @@ MEMBERS=(
   "rasqberry.one JanLahmann/RasQberry janlahmann"
   "quantego.org JanLahmann/Quantego janlahmann"
   "doqumentation.org JanLahmann/doQumentation janlahmann"
-  "qubins.org QuBins/qiskit-images qubins"
+  "qubins.org QuBins-org/qiskit-images qubins-org"
   "qamposer.org QAMP-62/qamposer-website qamp-62"
   "qoffee-maker.org JanLahmann/Qoffee-Maker janlahmann"
   "qutie.org JanLahmann/Qutie janlahmann"

@@ -19,7 +19,7 @@ describe('assistant answer rendering', () => {
       'https://qubins.org/launch/', 'https://qamposer.org/quantum-runner/', 'https://github.com/QuBins-org/qiskit-images', 'https://github.com/QAMP-62/qamposer-react']) {
       expect(renderAnswer(u), u).toContain(`<a href="${u}"`);
     }
-    for (const u of ['https://qutie.org.evil.example/', 'https://evilqutie.org/', 'https://qubins.org@evil.example/', 'https://github.com/QuBinsX/a', 'https://github.com/QuBins/qiskit-images', 'https://github.com/QuBins-orgX/a', 'http://qutie.org/']) {
+    for (const u of ['https://qutie.org.evil.example/', 'https://evilqutie.org/', 'https://qubins.org@evil.example/', 'https://github.com/QuBinsX/a', 'https://github.com/QuBins/a', 'https://github.com/QuBins-orgX/a', 'http://qutie.org/']) {
       expect(renderAnswer(u), u).not.toContain('<a ');
     }
   });
