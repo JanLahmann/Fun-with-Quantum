@@ -1,6 +1,7 @@
 import type { Context } from '../types';
 import { KNOWLEDGE } from './knowledge.generated';
 import { familyKnowledge } from '../fwq/family';
+import { RQB_LANGUAGE_NOTE } from './language';
 
 const text = (v: unknown, max: number): string | null =>
   typeof v === 'string' && v.trim() ? v.trim().replace(/[\u0000-\u001f]/g, ' ').slice(0, max) : null;
@@ -29,7 +30,7 @@ export const rasqberryBuild: Context = {
     'RasQberry, and point to the GitHub issues (https://github.com/JanLahmann/RasQberry-Two/issues) for questions the ' +
     'pages do not answer. For quantum projects, games and learning beyond RasQberry, point to the Fun with Quantum ' +
     'family member that fits.',
-  englishOnly: true,
+  languageNote: RQB_LANGUAGE_NOTE,
   stateTag: 'page_state',
   knowledge: `${KNOWLEDGE}\n${familyKnowledge()}`,
   state: pageState,
