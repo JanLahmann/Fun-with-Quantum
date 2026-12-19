@@ -16,8 +16,10 @@ export interface Context {
   identity?: string;
   /** Only for attested native apps (App Attest), never for a web page. */
   appOnly?: boolean;
-  /** Its own language rule instead of the default (the tester helper, RasQberry). */
+  /** Its own language rule instead of the default (the tester helper). */
   language?: string;
+  /** Added after the default language rule (RasQberry: on-screen names stay English). */
+  languageNote?: string;
   /** Tag the page state is wrapped in (default game_state). */
   stateTag?: string;
   /** Model for this context instead of the Worker's MODEL. */

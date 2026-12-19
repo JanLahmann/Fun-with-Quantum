@@ -68,7 +68,7 @@ describe('rasqberry build context', () => {
     for (const ctx of [rasqberryBuild, rasqberryDevice]) {
       const [h] = systemPrompt(ctx);
       expect(h.text).toContain("Answer in the language the user's question is written in");
-      expect(h.text).toContain('exactly as on screen');
+      expect(h.text).toContain('exactly as they appear in your knowledge');
       expect(h.text).not.toContain('Answer in English');
     }
     const [head] = systemPrompt(rasqberryBuild);

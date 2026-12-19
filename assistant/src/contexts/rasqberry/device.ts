@@ -1,7 +1,8 @@
 import type { Context } from '../types';
 import { familyKnowledge } from '../fwq/family';
 import { DEVICE_KNOWLEDGE } from './device.generated';
-import { pageState, RQB_LANGUAGE } from './build';
+import { pageState } from './build';
+import { RQB_LANGUAGE_NOTE } from './language';
 
 /** The Pi's own facts, from the start URL its browser opens (?from=pi&v=…&model=…&led=…&ledcheck=…). */
 function device(raw: unknown): Record<string, string> | null {
@@ -34,7 +35,7 @@ export const rasqberryDevice: Context = {
     'or command. For anything else, say kindly that you can only help with RasQberry and quantum computing, and ' +
     'point to the GitHub issues (https://github.com/JanLahmann/RasQberry-Two/issues) for questions you cannot answer. ' +
     'For quantum projects, games and learning beyond RasQberry, point to the Fun with Quantum family member that fits.',
-  language: RQB_LANGUAGE,
+  languageNote: RQB_LANGUAGE_NOTE,
   stateTag: 'page_state',
   knowledge: `${DEVICE_KNOWLEDGE}\n${familyKnowledge()}`,
   state,

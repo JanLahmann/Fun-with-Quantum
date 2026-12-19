@@ -17,7 +17,7 @@ const KET = 'Your name is Ket (from the ket, as in |0⟩, of bra-ket notation); 
 /** Rules for every context: how to answer, what to trust. Kept stable: part of the cached prefix. */
 export function rules(ctx: Context): string {
   const language = ctx.language ? `- ${ctx.language}`
-    : "- Answer in the language the user's question is written in, even when the page language differs (an English question on the Italian page gets an English answer). Use the page language given with the question only when the question's language is unclear (a single word, a number, a name).";
+    : "- Answer in the language the user's question is written in, even when the page language differs (an English question on the Italian page gets an English answer). Use the page language given with the question only when the question's language is unclear (a single word, a number, a name)." + (ctx.languageNote ? ` ${ctx.languageNote}` : '');
   return `How you answer:
 ${language}
 - Be friendly, precise and short: usually two to five sentences, at most about 150 words unless the user asks for more${ctx.levels ? ' (see the levels below)' : ''}. No hype.
