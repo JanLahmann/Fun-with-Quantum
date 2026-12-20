@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readEvents, renderAnswer } from '../src/lib/assistant/render';
 import { ASSISTANT_TEXTS } from '../src/lib/assistant/i18n';
+import { refusedText } from '../src/lib/assistant/refused';
+import { localErrors, visitorLanguage } from '../src/lib/assistant/visitor-language';
 import { LOCALES } from '../src/lib/qcoin/i18n';
 
 describe('assistant answer rendering', () => {
@@ -47,5 +49,32 @@ describe('assistant answer rendering', () => {
       const { levels, ...plain } = ASSISTANT_TEXTS[l];
       for (const v of [...Object.values(plain), ...Object.values(levels)]) expect(v.trim()).not.toBe('');
     }
+  });
+});
+
+describe('the refusal text', () => {
+  it('exists in every widget language and falls back to English', () => {
+    for (const l of LOCALES) expect(refusedText(l)).toMatch(/\S/);
+    expect(refusedText('de-DE')).toBe(refusedText('de'));
+    expect(refusedText('xx')).toBe(refusedText('en'));
+    expect(new Set(LOCALES.map(refusedText)).size).toBe(LOCALES.length);
+  });
+});
+
+describe("the box's messages in the visitor's language", () => {
+  it('takes the first browser language the box speaks, none for English', () => {
+    expect(visitorLanguage(['pl-PL', 'de-DE', 'en'])).toBe('de');
+    expect(visitorLanguage(['en-US', 'de'])).toBeUndefined();
+    expect(visitorLanguage(['nl-NL', 'pl'])).toBeUndefined();
+    expect(visitorLanguage(['JA'])).toBe('ja');
+  });
+
+  it("translates only the shared error texts, never a context's own", () => {
+    const shared = { errRate: 'shared rate', errBusy: 'shared busy', errNetwork: 'shared network' };
+    expect(localErrors(shared, shared, 'de')).toEqual({
+      errRate: ASSISTANT_TEXTS.de.errRate, errBusy: ASSISTANT_TEXTS.de.errBusy, errNetwork: ASSISTANT_TEXTS.de.errNetwork });
+    // like the tester helper's own daily cap, or the help desk's wording
+    expect(localErrors({ ...shared, errRate: 'own cap' }, shared, 'fr')).toEqual({ errBusy: ASSISTANT_TEXTS.fr.errBusy, errNetwork: ASSISTANT_TEXTS.fr.errNetwork });
+    expect(localErrors({ errRate: 'a', errBusy: 'b', errNetwork: 'c' }, shared, 'ja')).toEqual({});
   });
 });

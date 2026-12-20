@@ -19,6 +19,7 @@
  * The box floats bottom right in a shadow root, so the site's CSS and ours stay apart.
  */
 import type { AssistantTexts } from './i18n';
+import { localErrors, visitorLanguage } from './visitor-language';
 import { registerState } from './state';
 import { mountTester } from './tester-ui';
 import { mountAssistant } from './widget';
@@ -296,7 +297,9 @@ export function embed(script: HTMLScriptElement): void {
   root.append(open, panel);
   shadow.append(root);
   document.body.append(host);
-  const { privacyUrl: _, ...t } = texts;
+  const uiLang = visitorLanguage(navigator.languages?.length ? navigator.languages : [navigator.language ?? 'en']);
+  const { privacyUrl: _, ...boxTexts } = texts;
+  const t = uiLang ? { ...boxTexts, ...localErrors(boxTexts, HELPER_ERRORS, uiLang) } : boxTexts;
   const log = panel.querySelector<HTMLElement>('.fa-log')!;
   const input = form.querySelector('textarea')!;
   const ask = (q: string) => { input.value = q || 'Please change the draft: '; if (q) form.requestSubmit(); else input.focus(); };
@@ -304,7 +307,7 @@ export function embed(script: HTMLScriptElement): void {
   const hooks = context === 'tester'
     ? mountTester(panel, [log, form], new URL(script.src).origin, () => (onPi ? piDevice() : undefined), ask, () => resetChat())
     : undefined;
-  resetChat = mountAssistant(root, { texts: t, events: EVENTS[site] ?? site, hooks }).reset;
+  resetChat = mountAssistant(root, { texts: t, events: EVENTS[site] ?? site, hooks, uiLang }).reset;
   // The launcher toggles; this only opens (an open box keeps its state and gets the focus).
   window.fwqAssistantOpen = () => { if (panel.hidden) open.click(); else input.focus(); };
   window.dispatchEvent(new Event('fwq-assistant:ready'));

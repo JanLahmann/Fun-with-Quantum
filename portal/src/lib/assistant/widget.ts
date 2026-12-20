@@ -4,6 +4,7 @@
  * Worker in data-url (assistant/ in this repo), which holds the API key.
  */
 import { ASSISTANT_TEXTS, type AssistantTexts } from './i18n';
+import { refusedText } from './refused';
 import { isLocale } from '../qcoin/i18n';
 import { readEvents, renderAnswer } from './render';
 import { currentState } from './state';
@@ -34,7 +35,7 @@ export interface ChatHooks {
  * `texts` overrides the game texts (other sites); `events` is the analytics prefix, as in
  * "<Site>: assistant ask" (family/EVENTS.md).
  */
-export function mountAssistant(root: HTMLElement, opts: { texts?: Partial<AssistantTexts>; events?: string; hooks?: ChatHooks } = {}): { reset: () => void } {
+export function mountAssistant(root: HTMLElement, opts: { texts?: Partial<AssistantTexts>; events?: string; hooks?: ChatHooks; /** the visitor's language for a refusal (visitor-language.ts) */ uiLang?: string } = {}): { reset: () => void } {
   const hooks = opts.hooks ?? {};
   const shown = (a: string) => (hooks.visible ? hooks.visible(a) : a);
   const url = (root.dataset.url ?? '').replace(/\/$/, '');
@@ -155,6 +156,9 @@ export function mountAssistant(root: HTMLElement, opts: { texts?: Partial<Assist
       for await (const { event, data } of readEvents(res.body)) {
         if (event === 'delta') { answer += data.t; body.innerHTML = renderAnswer(shown(answer)); follow(body.parentElement!); }
         else if (event === 'done') {
+          // A refusal in the visitor's language (visitor-language.ts): on screen only; the history keeps the Worker's
+          // text, so the browser language never leaves the page.
+          if (opts.uiLang && data.stop === 'refusal' && answer === refusedText(lang)) body.innerHTML = renderAnswer(shown(refusedText(opts.uiLang)));
           history.push({ role: 'user', content: question }, { role: 'assistant', content: answer });
           hooks.decorate?.(body, answer, typeof data.id === 'string' ? data.id : undefined);
           if (typeof data.id === 'string') feedback(body.parentElement!, data.id);

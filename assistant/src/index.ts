@@ -20,22 +20,11 @@ import { CONTEXTS, contextFor } from './contexts';
 import { intVar, type Env } from './env';
 import { checkDaily, checkOrigin, corsHeaders, siteConfig, visitorKey } from './guard';
 import { isLevel, systemPrompt, userMessage } from './prompt';
+import { refusedText } from '../../portal/src/lib/assistant/refused';
 import { APPS, appRoute, purgeApps, tokenKey } from './app-auth';
 import { IdeaFilter, ideasRoute, purgeIdeas, saveIdea, splitIdea } from './ideas';
 import { checkTesterDaily, purgeTester, sameSecret, signedIn, testerRoute, testerState, triageRoute } from './tester';
 
-/** The answer when the API refuses a question (it then sends no text), in the page language. */
-const REFUSED: Record<string, string> = {
-  en: 'I can’t help with that. Feel free to ask me something else.',
-  de: 'Dabei kann ich nicht helfen. Frag mich gern etwas anderes.',
-  ja: 'その質問にはお手伝いできません。ほかのことなら気軽に聞いてください。',
-  es: 'No puedo ayudarte con eso. Pregúntame otra cosa si quieres.',
-  uk: 'З цим я не можу допомогти. Запитай мене про щось інше.',
-  it: 'Non posso aiutarti con questo. Chiedimi pure qualcos’altro.',
-  fr: 'Je ne peux pas t’aider avec ça. N’hésite pas à me poser une autre question.',
-  nl: 'Daar kan ik niet mee helpen. Vraag me gerust iets anders.',
-};
-export const refusedText = (locale: string) => REFUSED[locale.slice(0, 2)] ?? REFUSED.en;
 
 /** Key- or token-like strings (32+ letters, digits, - or _) never reach the log, e.g. a pasted IBM Quantum API key. */
 export const scrubKeys = (s: string) => s.replace(/[A-Za-z0-9_-]{32,}/g, '[removed]');
