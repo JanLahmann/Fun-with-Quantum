@@ -19,7 +19,7 @@
  * The box floats bottom right in a shadow root, so the site's CSS and ours stay apart.
  */
 import type { AssistantTexts } from './i18n';
-import { isLocale } from '../qcoin/i18n';
+import { localErrors, visitorLanguage } from './visitor-language';
 import { registerState } from './state';
 import { mountTester } from './tester-ui';
 import { mountAssistant } from './widget';
@@ -297,12 +297,9 @@ export function embed(script: HTMLScriptElement): void {
   root.append(open, panel);
   shadow.append(root);
   document.body.append(host);
-  // The visitor's browser language, for the box's own messages only: it never leaves the page (the request keeps
-  // locale "en", the page's language), so the privacy notes above stay true.
-  const uiLang = ((navigator.languages?.[0] ?? navigator.language ?? 'en').slice(0, 2)).toLowerCase();
-  // The English error texts above only for English; other languages get the widget's own translations.
-  const { privacyUrl: _, errRate, errBusy, errNetwork, ...rest } = texts;
-  const t = isLocale(uiLang) && uiLang !== 'en' ? rest : { ...rest, errRate, errBusy, errNetwork };
+  const uiLang = visitorLanguage(navigator.languages?.length ? navigator.languages : [navigator.language ?? 'en']);
+  const { privacyUrl: _, ...boxTexts } = texts;
+  const t = uiLang ? { ...boxTexts, ...localErrors(boxTexts, HELPER_ERRORS, uiLang) } : boxTexts;
   const log = panel.querySelector<HTMLElement>('.fa-log')!;
   const input = form.querySelector('textarea')!;
   const ask = (q: string) => { input.value = q || 'Please change the draft: '; if (q) form.requestSubmit(); else input.focus(); };

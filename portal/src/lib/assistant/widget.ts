@@ -3,7 +3,8 @@
  * Markup comes from AssistantChat.astro; the live state from state.ts. Talks only to the
  * Worker in data-url (assistant/ in this repo), which holds the API key.
  */
-import { ASSISTANT_TEXTS, refusedText, type AssistantTexts } from './i18n';
+import { ASSISTANT_TEXTS, type AssistantTexts } from './i18n';
+import { refusedText } from './refused';
 import { isLocale } from '../qcoin/i18n';
 import { readEvents, renderAnswer } from './render';
 import { currentState } from './state';
@@ -34,16 +35,14 @@ export interface ChatHooks {
  * `texts` overrides the game texts (other sites); `events` is the analytics prefix, as in
  * "<Site>: assistant ask" (family/EVENTS.md).
  */
-export function mountAssistant(root: HTMLElement, opts: { texts?: Partial<AssistantTexts>; events?: string; hooks?: ChatHooks; uiLang?: string } = {}): { reset: () => void } {
+export function mountAssistant(root: HTMLElement, opts: { texts?: Partial<AssistantTexts>; events?: string; hooks?: ChatHooks; /** the visitor's language for a refusal (visitor-language.ts) */ uiLang?: string } = {}): { reset: () => void } {
   const hooks = opts.hooks ?? {};
   const shown = (a: string) => (hooks.visible ? hooks.visible(a) : a);
   const url = (root.dataset.url ?? '').replace(/\/$/, '');
   const site = root.dataset.site ?? 'fwq';
   const context = root.dataset.context ?? '';
   const lang = root.dataset.locale ?? 'en';
-  // The box's own messages (errors, limits, a refusal) may follow the visitor's browser language; it stays in the browser.
-  const ui = opts.uiLang ?? lang;
-  const t: AssistantTexts = { ...ASSISTANT_TEXTS[isLocale(ui) ? ui : 'en'], ...opts.texts };
+  const t: AssistantTexts = { ...ASSISTANT_TEXTS[isLocale(lang) ? lang : 'en'], ...opts.texts };
   const events = opts.events ?? 'Portal';
   const openBtn = root.querySelector<HTMLButtonElement>('.fa-open')!;
   const panel = root.querySelector<HTMLElement>('.fa-panel')!;
@@ -157,7 +156,9 @@ export function mountAssistant(root: HTMLElement, opts: { texts?: Partial<Assist
       for await (const { event, data } of readEvents(res.body)) {
         if (event === 'delta') { answer += data.t; body.innerHTML = renderAnswer(shown(answer)); follow(body.parentElement!); }
         else if (event === 'done') {
-          if (data.stop === 'refusal' && answer === refusedText(lang) && ui !== lang) { answer = refusedText(ui); body.innerHTML = renderAnswer(answer); }
+          // A refusal in the visitor's language (visitor-language.ts): on screen only; the history keeps the Worker's
+          // text, so the browser language never leaves the page.
+          if (opts.uiLang && data.stop === 'refusal' && answer === refusedText(lang)) body.innerHTML = renderAnswer(shown(refusedText(opts.uiLang)));
           history.push({ role: 'user', content: question }, { role: 'assistant', content: answer });
           hooks.decorate?.(body, answer, typeof data.id === 'string' ? data.id : undefined);
           if (typeof data.id === 'string') feedback(body.parentElement!, data.id);

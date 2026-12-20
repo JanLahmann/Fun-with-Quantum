@@ -20,9 +20,7 @@ import { CONTEXTS, contextFor } from './contexts';
 import { intVar, type Env } from './env';
 import { checkDaily, checkOrigin, corsHeaders, siteConfig, visitorKey } from './guard';
 import { isLevel, systemPrompt, userMessage } from './prompt';
-import { refusedText } from '../../portal/src/lib/assistant/i18n';
-
-export { refusedText };
+import { refusedText } from '../../portal/src/lib/assistant/refused';
 import { APPS, appRoute, purgeApps, tokenKey } from './app-auth';
 import { IdeaFilter, ideasRoute, purgeIdeas, saveIdea, splitIdea } from './ideas';
 import { checkTesterDaily, purgeTester, sameSecret, signedIn, testerRoute, testerState, triageRoute } from './tester';
