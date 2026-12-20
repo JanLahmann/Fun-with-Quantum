@@ -2,15 +2,13 @@ import type { Locale } from './qcoin/i18n';
 import type { GameLocale } from './games/locale';
 
 /**
- * Where the "open the notebook" links go. qubins.org has been down since 2026-11-09: GitHub flagged the
- * QuBins org as spam (support ticket open). While QUBINS_DOWN is true, every such link goes to the
- * notebook on GitHub, and the start-up hint gives way to a short note (Jan, 2026-11-14).
- * When qubins.org answers again (the Links check warns then, .github/workflows/links.yml), set
- * QUBINS_DOWN to false; the texts below can then go too. Outside this file, the outage also shows in
- * the lead of src/pages/play/index.astro, the note under the README's games table, Ket's knowledge
- * (assistant/scripts/fwq-guide-knowledge.mjs, guide.summary.md) and the excludes in links.yml.
+ * Where the "open the notebook" links go. QUBINS_DOWN is the switch for a QuBins outage (it was on from
+ * 2026-11-09, when GitHub flagged the old QuBins org, until 2026-12-20): while true, every such link goes to the
+ * notebook on GitHub and the start-up hint gives way to a short note. Turning it on again also needs the outage
+ * note under the README's games table, a line in Ket's knowledge (assistant/scripts/fwq-guide-knowledge.mjs,
+ * guide.summary.md) and a qubins.org exclude in .github/workflows/links.yml.
  */
-export const QUBINS_DOWN = true;
+export const QUBINS_DOWN = false;
 
 const REPO = 'https://github.com/JanLahmann/Fun-with-Quantum';
 
@@ -19,11 +17,11 @@ export const qubinsLaunch = (notebook: string) =>
   `https://qubins.org/launch/?image=2.5-xl&repo=${REPO}&branch=master&path=${notebook}&ui=rise-classic`;
 
 /** The link target: the launch link, or the notebook on GitHub while QuBins is down. */
-export const notebookHref = (launchUrl: string, notebook: string) => (QUBINS_DOWN ? `${REPO}/blob/master/${notebook}` : launchUrl);
+export const notebookHref = (launchUrl: string, notebook: string, down = QUBINS_DOWN) => (down ? `${REPO}/blob/master/${notebook}` : launchUrl);
 
 /** For the Umami event: where the link goes. */
-export function notebookTarget(launchUrl: string) {
-  if (QUBINS_DOWN) return 'github';
+export function notebookTarget(launchUrl: string, down = QUBINS_DOWN) {
+  if (down) return 'github';
   const host = new URL(launchUrl).hostname;
   return host.includes('qubins') ? 'qubins' : host.includes('mybinder') ? 'binder' : host;
 }
