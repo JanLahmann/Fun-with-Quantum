@@ -17,11 +17,11 @@ export const qubinsLaunch = (notebook: string) =>
   `https://qubins.org/launch/?image=2.5-xl&repo=${REPO}&branch=master&path=${notebook}&ui=rise-classic`;
 
 /** The link target: the launch link, or the notebook on GitHub while QuBins is down. */
-export const notebookHref = (launchUrl: string, notebook: string) => (QUBINS_DOWN ? `${REPO}/blob/master/${notebook}` : launchUrl);
+export const notebookHref = (launchUrl: string, notebook: string, down = QUBINS_DOWN) => (down ? `${REPO}/blob/master/${notebook}` : launchUrl);
 
 /** For the Umami event: where the link goes. */
-export function notebookTarget(launchUrl: string) {
-  if (QUBINS_DOWN) return 'github';
+export function notebookTarget(launchUrl: string, down = QUBINS_DOWN) {
+  if (down) return 'github';
   const host = new URL(launchUrl).hostname;
   return host.includes('qubins') ? 'qubins' : host.includes('mybinder') ? 'binder' : host;
 }

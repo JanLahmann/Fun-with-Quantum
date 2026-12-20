@@ -4,8 +4,8 @@ name: Links
 # ones included. Weekly as well, since sites move. Links to fun-with-quantum.org are checked
 # against this build. Not checked: LinkedIn (blocks every bot), Medium (blocks GitHub's runners),
 # doi.org (the publishers behind it answer bots with 403; DOIs don't move) and, while it answers every
-# request with 403 (jupyterhub/mybinder.org-deploy#4048, December 2026), mybinder.org: drop that exclude
-# once #4048 is fixed.
+# request with 403 (jupyterhub/mybinder.org-deploy#4048, December 2026), mybinder.org. The last step warns
+# once it answers again: then remove its exclude.
 on:
   pull_request:
     paths:
@@ -57,3 +57,12 @@ jobs:
           --root-dir "$PWD/portal/dist" --index-files index.html
           --remap "^https://fun-with-quantum\.org/(.*)\$ file://$PWD/portal/dist/\$1"
           README.md '*.ipynb.md' 'portal/dist/**/*.html'
+      - name: Is mybinder.org back? (then remove its exclude above)
+        if: always()
+        run: |
+          if curl -sL -o /dev/null --max-time 20 -w '%{http_code}' https://mybinder.org/ | grep -q '^2'; then
+            echo "::warning::mybinder.org answers again: remove its --exclude from links.yml"
+            [ "$GITHUB_EVENT_NAME" != schedule ] || exit 1   # the weekly run goes red as a reminder; PRs stay green
+          else
+            echo "mybinder.org still answers with an error, so its links stay excluded"
+          fi
