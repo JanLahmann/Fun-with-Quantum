@@ -19,6 +19,7 @@
  * The box floats bottom right in a shadow root, so the site's CSS and ours stay apart.
  */
 import type { AssistantTexts } from './i18n';
+import { isLocale } from '../qcoin/i18n';
 import { registerState } from './state';
 import { mountTester } from './tester-ui';
 import { mountAssistant } from './widget';
@@ -296,7 +297,12 @@ export function embed(script: HTMLScriptElement): void {
   root.append(open, panel);
   shadow.append(root);
   document.body.append(host);
-  const { privacyUrl: _, ...t } = texts;
+  // The visitor's browser language, for the box's own messages only: it never leaves the page (the request keeps
+  // locale "en", the page's language), so the privacy notes above stay true.
+  const uiLang = ((navigator.languages?.[0] ?? navigator.language ?? 'en').slice(0, 2)).toLowerCase();
+  // The English error texts above only for English; other languages get the widget's own translations.
+  const { privacyUrl: _, errRate, errBusy, errNetwork, ...rest } = texts;
+  const t = isLocale(uiLang) && uiLang !== 'en' ? rest : { ...rest, errRate, errBusy, errNetwork };
   const log = panel.querySelector<HTMLElement>('.fa-log')!;
   const input = form.querySelector('textarea')!;
   const ask = (q: string) => { input.value = q || 'Please change the draft: '; if (q) form.requestSubmit(); else input.focus(); };
@@ -304,7 +310,7 @@ export function embed(script: HTMLScriptElement): void {
   const hooks = context === 'tester'
     ? mountTester(panel, [log, form], new URL(script.src).origin, () => (onPi ? piDevice() : undefined), ask, () => resetChat())
     : undefined;
-  resetChat = mountAssistant(root, { texts: t, events: EVENTS[site] ?? site, hooks }).reset;
+  resetChat = mountAssistant(root, { texts: t, events: EVENTS[site] ?? site, hooks, uiLang }).reset;
   // The launcher toggles; this only opens (an open box keeps its state and gets the focus).
   window.fwqAssistantOpen = () => { if (panel.hidden) open.click(); else input.focus(); };
   window.dispatchEvent(new Event('fwq-assistant:ready'));

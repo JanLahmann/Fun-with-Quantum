@@ -176,3 +176,17 @@ export const GUIDE_TEXTS: Partial<AssistantTexts> = {
   intro: 'Tell me what you’d like to do — play, build, learn, teach or run an event — and what you have at hand. For example “I have a 3D printer and a free weekend” or “a quantum lesson for 15-year-olds”.',
   privacy: 'Your questions and the page you are on are sent to Anthropic (Claude) to answer, and stored for 30 days to improve Ket. Please don’t enter personal data.',
 };
+
+/** The answer when the API refuses a question (it then sends no text), in the page language (the widget
+ * shows it in the visitor's browser language instead, see embed.ts). */
+const REFUSED: Record<string, string> = {
+  en: 'I can’t help with that. Feel free to ask me something else.',
+  de: 'Dabei kann ich nicht helfen. Frag mich gern etwas anderes.',
+  ja: 'その質問にはお手伝いできません。ほかのことなら気軽に聞いてください。',
+  es: 'No puedo ayudarte con eso. Pregúntame otra cosa si quieres.',
+  uk: 'З цим я не можу допомогти. Запитай мене про щось інше.',
+  it: 'Non posso aiutarti con questo. Chiedimi pure qualcos’altro.',
+  fr: 'Je ne peux pas t’aider avec ça. N’hésite pas à me poser une autre question.',
+  nl: 'Daar kan ik niet mee helpen. Vraag me gerust iets anders.',
+};
+export const refusedText = (locale: string) => REFUSED[locale.slice(0, 2)] ?? REFUSED.en;

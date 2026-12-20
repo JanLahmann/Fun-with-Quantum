@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readEvents, renderAnswer } from '../src/lib/assistant/render';
-import { ASSISTANT_TEXTS } from '../src/lib/assistant/i18n';
+import { ASSISTANT_TEXTS, refusedText } from '../src/lib/assistant/i18n';
 import { LOCALES } from '../src/lib/qcoin/i18n';
 
 describe('assistant answer rendering', () => {
@@ -47,5 +47,14 @@ describe('assistant answer rendering', () => {
       const { levels, ...plain } = ASSISTANT_TEXTS[l];
       for (const v of [...Object.values(plain), ...Object.values(levels)]) expect(v.trim()).not.toBe('');
     }
+  });
+});
+
+describe('the refusal text', () => {
+  it('exists in every widget language and falls back to English', () => {
+    for (const l of LOCALES) expect(refusedText(l)).toMatch(/\S/);
+    expect(refusedText('de-DE')).toBe(refusedText('de'));
+    expect(refusedText('xx')).toBe(refusedText('en'));
+    expect(new Set(LOCALES.map(refusedText)).size).toBe(LOCALES.length);
   });
 });
