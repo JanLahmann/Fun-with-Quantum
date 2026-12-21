@@ -4,7 +4,7 @@ name: Links
 # ones included. Weekly as well, since sites move. Links to fun-with-quantum.org are checked
 # against this build. Not checked: LinkedIn (blocks every bot), Medium (blocks GitHub's runners),
 # doi.org (the publishers behind it answer bots with 403; DOIs don't move) and, while it answers every
-# request with 403 (jupyterhub/mybinder.org-deploy#4048, December 2026), mybinder.org. The last step warns
+# request with 403 (an outage since December 2026), mybinder.org. The last step warns
 # once it answers again: then remove its exclude.
 on:
   pull_request:
